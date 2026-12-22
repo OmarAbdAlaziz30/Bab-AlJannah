@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#10392f" />
+  <title>باب الجنة | المصحف والأذكار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative background -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <!-- Sidebar / Drawer -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-brand">
+          <span class="brand-mark" aria-hidden="true">۞</span>
+          <div>
+            <div class="brand-title">باب الجنة</div>
+            <div class="brand-sub">المصحف الشريف والأذكار</div>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="إغلاق القائمة">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-tabs">
+        <button class="side-tab active" data-stab="surahs">السور</button>
+        <button class="side-tab" data-stab="juz">الأجزاء</button>
+        <button class="side-tab" data-stab="bookmarks">العلامات</button>
+      </div>
+
+      <div class="sidebar-search">
+        <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="surahSearch" type="text" placeholder="ابحث عن سورة..." autocomplete="off" />
+      </div>
+
+      <div class="sidebar-body">
+        <div class="side-panel active" id="stab-surahs">
+          <ul class="surah-list" id="surahList"></ul>
+        </div>
+        <div class="side-panel" id="stab-juz">
+          <ul class="juz-list" id="juzList"></ul>
+        </div>
+        <div class="side-panel" id="stab-bookmarks">
+          <div class="bookmarks-empty" id="bookmarksEmpty">
+            <div class="empty-ornament">۩</div>
+            <p>لا توجد علامات محفوظة بعد</p>
+            <p class="muted">اضغط على زر العلامة أثناء القراءة لحفظ موضعك</p>
+          </div>
+          <ul class="bookmark-list" id="bookmarkList"></ul>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn" id="menuBtn" aria-label="فتح القائمة">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="topbar-brand">
+            <span class="topbar-logo" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 2L18.9 8.3L26 9.3L20.8 14.1L22.2 21.1L16 17.6L9.8 21.1L11.2 14.1L6 9.3L13.1 8.3L16 2Z" fill="#D4AF6A" fill-opacity="0.25" stroke="#D4AF6A" stroke-width="1"/>
+                <path d="M16 7v18M10 22c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#D4AF6A" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M8 24h16" stroke="#D4AF6A" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M13.5 11.5c0-1.4 1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5" stroke="#D4AF6A" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div>
+              <h1 class="app-title">باب الجنة</h1>
+              <p class="app-subtitle">المصحف الشريف</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <nav class="main-nav" aria-label="التنقل الرئيسي">
+            <button class="nav-pill active" data-view="mushaf">
+              <span class="nav-ico">۞</span>
+              <span>المصحف</span>
+            </button>
+            <button class="nav-pill" data-view="adhkar">
+              <span class="nav-ico">☾</span>
+              <span>الأذكار</span>
+            </button>
+            <button class="nav-pill" data-view="tafsir">
+              <span class="nav-ico">📖</span>
+              <span>التفسير</span>
+            </button>
+            <button class="nav-pill" data-view="calendar">
+              <span class="nav-ico">📅</span>
+              <span>التقويم</span>
+            </button>
+            <button class="nav-pill" data-view="prayer">
+              <span class="nav-ico">🕋</span>
+              <span>مواقيت الصلاة</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="topbar-left">
+          <button class="icon-btn" id="bookmarkBtn" aria-label="حفظ علامة" title="حفظ علامة">
+            <svg id="bookmarkIcon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4.5L6 20V4z"/></svg>
+          </button>
+          <button class="icon-btn" id="themeBtn" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <svg id="themeIcon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8z"/></svg>
+          </button>
+          <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات" title="الإعدادات">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.5-2.6-2.4 1a7 7 0 0 0-1.7-1l-.3-2.6h-3l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-1.5 2.6L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.5 2.6 2.4-1a7 7 0 0 0 1.7 1l.3 2.6h3l.3-2.6a7 7 0 0 0 1.7-1l2.4 1 1.5-2.6L18.9 13a7 7 0 0 0 .1-1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile nav -->
+      <nav class="mobile-nav" aria-label="التنقل">
+        <button class="nav-pill active" data-view="mushaf"><span class="nav-ico">۞</span><span>المصحف</span></button>
+        <button class="nav-pill" data-view="adhkar"><span class="nav-ico">☾</span><span>الأذكار</span></button>
+        <button class="nav-pill" data-view="tafsir"><span class="nav-ico">📖</span><span>التفسير</span></button>
+        <button class="nav-pill" data-view="calendar"><span class="nav-ico">📅</span><span>التقويم</span></button>
+        <button class="nav-pill" data-view="prayer"><span class="nav-ico">🕋</span><span>المواقيت</span></button>
+      </nav>
+
+      <!-- Content -->
+      <main class="content">
+
+        <!-- MUSHAF VIEW -->
+        <section class="view active" id="view-mushaf">
+          <div class="mushaf-layout">
+
+            <!-- Info ribbon -->
+            <div class="mushaf-ribbon">
+              <div class="ribbon-right">
+                <span class="ribbon-ornament">❁</span>
+                <span class="ribbon-label">سورة</span>
+                <span class="ribbon-value" id="ribbonSurah">الفاتحة</span>
+              </div>
+              <div class="ribbon-center">
+                <span class="ribbon-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+              </div>
+              <div class="ribbon-left">
+                <span class="ribbon-label">الجزء</span>
+                <span class="ribbon-value" id="ribbonJuz">1</span>
+                <span class="ribbon-ornament">❁</span>
+              </div>
+            </div>
+
+            <!-- Mushaf frame -->
+            <div class="mushaf-stage">
+              <button class="page-nav page-nav-prev" id="prevPage" aria-label="الصفحة التالية">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>
+                <span class="page-nav-hint">التالي</span>
+              </button>
+
+              <div class="mushaf-frame" id="mushafFrame">
+                <div class="frame-outer">
+                  <div class="frame-inner">
+                    <div class="frame-corner frame-corner-tr" aria-hidden="true"></div>
+                    <div class="frame-corner frame-corner-tl" aria-hidden="true"></div>
+                    <div class="frame-corner frame-corner-br" aria-hidden="true"></div>
+                    <div class="frame-corner frame-corner-bl" aria-hidden="true"></div>
+                    <div class="frame-border-top" aria-hidden="true"></div>
+                    <div class="frame-border-bottom" aria-hidden="true"></div>
+
+                    <div class="mushaf-page-header">
+                      <span class="mph-juz" id="pageHeaderJuz">الجزء ١</span>
+                      <span class="mph-ornament" aria-hidden="true">۞</span>
+                      <span class="mph-surah" id="pageHeaderSurah">سُورَةُ الفَاتِحَةِ</span>
+                    </div>
+
+                    <div class="mushaf-page" id="mushafPage" aria-live="polite">
+                      <div class="page-loading" id="pageLoading">
+                        <div class="loading-ornament">۞</div>
+                        <p>جارٍ تحميل الصفحة...</p>
+                      </div>
+                    </div>
+
+                    <div class="mushaf-page-footer">
+                      <span class="mpf-ornament" aria-hidden="true">❁</span>
+                      <span class="mpf-number" id="pageFooterNum">١</span>
+                      <span class="mpf-ornament" aria-hidden="true">❁</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="page-nav page-nav-next" id="nextPage" aria-label="الصفحة السابقة">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg>
+                <span class="page-nav-hint">السابق</span>
+              </button>
+            </div>
+
+            <!-- Bottom controls -->
+            <div class="mushaf-controls">
+              <div class="control-group">
+                <label class="control-label" for="pageSlider">الصفحة</label>
+                <input type="range" id="pageSlider" class="page-slider" min="1" max="604" value="1" />
+              </div>
+              <div class="control-group control-group-inline">
+                <button class="mini-btn" id="tafsirPageBtn">تفسير الصفحة</button>
+                <button class="mini-btn" id="gotoBtn">انتقال سريع</button>
+                <div class="page-indicator">
+                  <input type="number" id="pageInput" class="page-input" min="1" max="604" value="1" />
+                  <span class="page-indicator-sep">/</span>
+                  <span class="page-indicator-total">604</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAFSIR VIEW -->
+        <section class="view" id="view-tafsir">
+          <div class="tafsir-layout">
+            <div class="section-hero">
+              <div class="section-hero-ornament" aria-hidden="true">۞</div>
+              <h2 class="section-title">التفسير الميسر</h2>
+              <p class="section-subtitle">تفسير واضح وميسّر لآيات القرآن الكريم</p>
+              <div class="section-hero-line"><span></span><i>❁</i><span></span></div>
+            </div>
+
+            <div class="tafsir-toolbar">
+              <div class="tafsir-modes">
+                <button class="mini-btn tafsir-mode active" data-tmode="page">تفسير صفحة المصحف</button>
+                <button class="mini-btn tafsir-mode" data-tmode="surah">تفسير سورة كاملة</button>
+              </div>
+              <div class="tafsir-nav" id="tafsirPageNav">
+                <button class="mini-btn" id="tafsirPrevPage" aria-label="الصفحة السابقة">السابق</button>
+                <span class="tafsir-page-label" id="tafsirPageLabel">الصفحة ١</span>
+                <button class="mini-btn" id="tafsirNextPage" aria-label="الصفحة التالية">التالي</button>
+                <button class="mini-btn" id="tafsirOpenMushaf">عرض في المصحف</button>
+              </div>
+              <div class="tafsir-nav hidden" id="tafsirSurahNav">
+                <button class="mini-btn" id="tafsirPrevSurah" aria-label="السورة السابقة">السورة السابقة</button>
+                <select id="tafsirSurahSelect" class="text-input tafsir-surah-select" aria-label="اختر سورة"></select>
+                <button class="mini-btn" id="tafsirNextSurah" aria-label="السورة التالية">السورة التالية</button>
+              </div>
+            </div>
+
+            <div class="tafsir-list" id="tafsirList"></div>
+          </div>
+        </section>
+
+        <!-- ADHKAR VIEW -->
+        <section class="view" id="view-adhkar">
+          <div class="adhkar-layout">
+            <div class="section-hero">
+              <div class="section-hero-ornament" aria-hidden="true">۞</div>
+              <h2 class="section-title">الأذكار</h2>
+              <p class="section-subtitle">أذكار من كتاب حصن المسلم</p>
+              <div class="section-hero-line"><span></span><i>❁</i><span></span></div>
+            </div>
+
+            <div class="adhkar-cats" id="adhkarCats"></div>
+            <div class="adhkar-list" id="adhkarList"></div>
+          </div>
+        </section>
+
+        <!-- CALENDAR VIEW -->
+        <section class="view" id="view-calendar">
+          <div class="calendar-layout">
+            <div class="section-hero">
+              <div class="section-hero-ornament" aria-hidden="true">۞</div>
+              <h2 class="section-title">التقويم والصيام</h2>
+              <p class="section-subtitle">التقويم الهجري والميلادي (الجورجي) مع مواقيت الصيام والسنن</p>
+              <div class="section-hero-line"><span></span><i>❁</i><span></span></div>
+            </div>
+
+            <div class="calendar-shell">
+              <div class="calendar-today-card" id="calendarTodayCard">
+                <div class="calendar-today-label">تاريخ اليوم</div>
+                <div class="calendar-today-hijri" id="calHijri">—</div>
+                <div class="calendar-today-greg" id="calGreg">—</div>
+                <div class="calendar-today-note" id="calTodayNote">جارٍ تحميل التقويم...</div>
+              </div>
+
+              <div class="calendar-toolbar">
+                <div class="calendar-month-nav">
+                  <button class="mini-btn" id="calPrevMonth">الشهر السابق</button>
+                  <div class="calendar-month-title" id="calMonthTitle">—</div>
+                  <button class="mini-btn" id="calNextMonth">الشهر التالي</button>
+                </div>
+                <button class="mini-btn" id="calTodayBtn">اليوم</button>
+              </div>
+
+              <div class="calendar-grid-wrap">
+                <div class="calendar-weekdays">
+                  <span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+                <div class="calendar-legend">
+                  <span class="legend-item"><i class="legend-dot dot-fasting"></i>صيام مستحب</span>
+                  <span class="legend-item"><i class="legend-dot dot-white"></i>الأيام البيض</span>
+                  <span class="legend-item"><i class="legend-dot dot-friday"></i>الجمعة</span>
+                  <span class="legend-item"><i class="legend-dot dot-special"></i>مناسبة/فضل</span>
+                </div>
+              </div>
+
+              <div class="calendar-panels">
+                <div class="calendar-panel">
+                  <h3 class="calendar-panel-title">تفاصيل اليوم المحدد</h3>
+                  <div id="calendarDayDetails" class="calendar-day-details"></div>
+                </div>
+                <div class="calendar-panel">
+                  <h3 class="calendar-panel-title">أيام الصيام والسنن في هذا الشهر</h3>
+                  <div id="calendarEventsList" class="calendar-events-list"></div>
+                </div>
+              </div>
+
+              <p class="calendar-note">ملاحظة: التواريخ الهجرية تقديرية حسب تقويم أم القرى وقد تختلف رؤية الهلال بيوم حسب بلدك.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRAYER TIMES VIEW -->
+        <section class="view" id="view-prayer">
+          <div class="prayer-layout">
+            <div class="section-hero">
+              <div class="section-hero-ornament" aria-hidden="true">۞</div>
+              <h2 class="section-title">مواقيت الصلاة</h2>
+              <p class="section-subtitle" id="prayerDateLine">—</p>
+              <div class="section-hero-line"><span></span><i>❁</i><span></span></div>
+            </div>
+
+            <div class="prayer-card-shell">
+              <div class="prayer-location-bar">
+                <div class="prayer-location-info">
+                  <span class="prayer-location-icon">📍</span>
+                  <div>
+                    <div class="prayer-location-name" id="prayerLocationName">لم يتم تحديد الموقع</div>
+                    <div class="prayer-location-sub" id="prayerLocationSub">اضغط "تحديد موقعي" لعرض المواقيت بدقة</div>
+                  </div>
+                </div>
+                <div class="prayer-location-actions">
+                  <button class="mini-btn" id="detectLocationBtn">تحديد موقعي</button>
+                  <button class="mini-btn" id="manualLocationBtn">إدخال يدوي</button>
+                </div>
+              </div>
+
+              <div class="next-prayer-banner" id="nextPrayerBanner">
+                <div class="next-prayer-label">الصلاة القادمة</div>
+                <div class="next-prayer-name" id="nextPrayerName">—</div>
+                <div class="next-prayer-countdown" id="nextPrayerCountdown">--:--:--</div>
+                <div class="next-prayer-time" id="nextPrayerTime"></div>
+              </div>
+
+              <div class="prayer-grid" id="prayerGrid">
+                <!-- filled by JS -->
+              </div>
+
+              <div class="prayer-settings-row">
+                <label class="prayer-method-label" for="prayerMethod">طريقة الحساب</label>
+                <select id="prayerMethod" class="text-input prayer-method-select">
+                  <option value="5">الهيئة المصرية العامة للمساحة</option>
+                  <option value="4">أم القرى - مكة</option>
+                  <option value="3">رابطة العالم الإسلامي</option>
+                  <option value="2">الجمعية الإسلامية لأمريكا الشمالية (ISNA)</option>
+                  <option value="1">جامعة كراتشي</option>
+                  <option value="8">الخليج</option>
+                  <option value="9">الكويت</option>
+                  <option value="10">قطر</option>
+                  <option value="11">سنغافورة</option>
+                  <option value="12">فرنسا (UOIF)</option>
+                  <option value="13">تركيا (Diyanet)</option>
+                </select>
+              </div>
+
+              <div class="adhan-settings">
+                <div class="adhan-settings-head">
+                  <span class="adhan-settings-title">تنبيهات الصوت قبل الأذان</span>
+                  <button class="mini-btn" id="testAdhanSoundBtn" type="button">تجربة الصوت</button>
+                </div>
+                <div class="adhan-settings-grid">
+                  <label class="adhan-toggle">
+                    <input type="checkbox" id="adhanVoiceEnabled" />
+                    <span>تفعيل التنبيه الصوتي قبل كل صلاة بـ ٥ ثوانٍ</span>
+                  </label>
+                  <label class="adhan-toggle">
+                    <input type="checkbox" id="adhanNotifyEnabled" />
+                    <span>إظهار إشعار أيضًا (إن سمح المتصفح)</span>
+                  </label>
+                </div>
+                <p class="adhan-settings-note">ملاحظة: يعمل التنبيه أثناء فتح التطبيق. اضغط "تجربة الصوت" مرة واحدة للسماح بتشغيل الصوت.</p>
+              </div>
+
+              <div class="prayer-note" id="prayerNote">يتم جلب المواقيت من خدمة Aladhan وفق الموقع وطريقة الحساب المختارة.</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="app-footer">
+        <span class="footer-ornament">۞</span>
+        <span>باب الجنة — صدقة جارية</span>
+        <span class="footer-ornament">۞</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h3 id="settingsTitle">الإعدادات</h3>
+        <button class="icon-btn" id="closeSettings" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div class="setting-label">
+            <span class="setting-name">حجم خط المصحف</span>
+            <span class="setting-desc">تحكم في حجم عرض صفحة المصحف</span>
+          </div>
+          <div class="setting-control">
+            <button class="mini-btn" id="fontDown">أ−</button>
+            <span class="setting-value" id="fontSizeVal">100%</span>
+            <button class="mini-btn" id="fontUp">أ+</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <span class="setting-name">وضع القراءة الليلي</span>
+            <span class="setting-desc">خلفية داكنة مريحة للعين</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="darkModeToggle" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <span class="setting-name">عرض إطار المصحف</span>
+            <span class="setting-desc">إظهار الزخرفة الإسلامية حول الصفحة</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="frameToggle" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <span class="setting-name">عن التطبيق</span>
+            <span class="setting-desc">باب الجنة — مصحف شريف بالأذكار. نسأل الله القبول.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Location Modal -->
+  <div class="modal-overlay" id="locationModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="locationTitle">
+      <div class="modal-head">
+        <h3 id="locationTitle">تحديد الموقع يدويًا</h3>
+        <button class="icon-btn" id="closeLocation" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="goto-field">
+          <label for="manualCityPreset">اختر مدينة (سريع)</label>
+          <select id="manualCityPreset" class="text-input">
+            <option value="">— اختر مدينة —</option>
+            <option value="30.0444,31.2357,القاهرة,Egypt">القاهرة - مصر</option>
+            <option value="31.2001,29.9187,الإسكندرية,Egypt">الإسكندرية - مصر</option>
+            <option value="30.0131,31.2089,الجيزة,Egypt">الجيزة - مصر</option>
+            <option value="24.0889,32.8998,أسوان,Egypt">أسوان - مصر</option>
+            <option value="21.4225,39.8262,مكة المكرمة,Saudi Arabia">مكة المكرمة - السعودية</option>
+            <option value="24.4672,39.6111,المدينة المنورة,Saudi Arabia">المدينة المنورة - السعودية</option>
+            <option value="24.7136,46.6753,الرياض,Saudi Arabia">الرياض - السعودية</option>
+            <option value="21.5433,39.1728,جدة,Saudi Arabia">جدة - السعودية</option>
+            <option value="25.2048,55.2708,دبي,United Arab Emirates">دبي - الإمارات</option>
+            <option value="24.4539,54.3773,أبوظبي,United Arab Emirates">أبوظبي - الإمارات</option>
+            <option value="29.3759,47.9774,الكويت,Kuwait">الكويت</option>
+            <option value="25.2854,51.5310,الدوحة,Qatar">الدوحة - قطر</option>
+            <option value="26.2235,50.5876,المنامة,Bahrain">المنامة - البحرين</option>
+            <option value="23.5880,58.3829,مسقط,Oman">مسقط - عمان</option>
+            <option value="31.9539,35.9106,عمّان,Jordan">عمّان - الأردن</option>
+            <option value="33.5138,36.2765,دمشق,Syria">دمشق - سوريا</option>
+            <option value="33.8938,35.5018,بيروت,Lebanon">بيروت - لبنان</option>
+            <option value="31.7683,35.2137,القدس,Palestine">القدس - فلسطين</option>
+            <option value="33.3152,44.3661,بغداد,Iraq">بغداد - العراق</option>
+            <option value="36.7538,3.0588,الجزائر,Algeria">الجزائر</option>
+            <option value="36.8065,10.1815,تونس,Tunisia">تونس</option>
+            <option value="34.0209,-6.8416,الرباط,Morocco">الرباط - المغرب</option>
+            <option value="32.8872,13.1913,طرابلس,Libya">طرابلس - ليبيا</option>
+            <option value="15.3694,44.1910,صنعاء,Yemen">صنعاء - اليمن</option>
+            <option value="32.2211,35.2544,نابلس,Palestine">نابلس - فلسطين</option>
+          </select>
+        </div>
+        <div class="goto-field">
+          <label for="manualCity">اسم المدينة (للعرض)</label>
+          <input type="text" id="manualCity" class="text-input" placeholder="مثال: القاهرة" />
+        </div>
+        <div class="goto-field">
+          <label for="manualLat">خط العرض (Latitude)</label>
+          <input type="number" id="manualLat" class="text-input" step="0.0001" placeholder="30.0444" />
+        </div>
+        <div class="goto-field">
+          <label for="manualLon">خط الطول (Longitude)</label>
+          <input type="number" id="manualLon" class="text-input" step="0.0001" placeholder="31.2357" />
+        </div>
+        <button class="primary-btn" id="saveManualLocation">حفظ وعرض المواقيت</button>
+        <p class="modal-hint">اختر مدينة من القائمة أو أدخل الإحداثيات يدويًا (يمكن نسخها من خرائط Google). إذا كان الإنترنت غير متصل فلن تُجلب المواقيت.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goto Modal -->
+  <div class="modal-overlay" id="gotoModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="gotoTitle">
+      <div class="modal-head">
+        <h3 id="gotoTitle">انتقال سريع</h3>
+        <button class="icon-btn" id="closeGoto" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="goto-field">
+          <label for="gotoPageInput">رقم الصفحة (1 - 604)</label>
+          <input type="number" id="gotoPageInput" min="1" max="604" value="1" class="text-input" />
+        </div>
+        <div class="goto-field">
+          <label for="gotoSurahSelect">أو اختر سورة</label>
+          <select id="gotoSurahSelect" class="text-input"></select>
+        </div>
+        <button class="primary-btn" id="gotoGo">اذهب</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/data-surahs.js"></script>
+  <script src="assets/data-qcf-pages.js"></script>
+  <script src="assets/data-quran-text.js"></script>
+  <script src="assets/data-page-ayahs.js"></script>
+  <script src="assets/data-tafsir-muyassar.js"></script>
+  <script src="assets/data-adhkar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
